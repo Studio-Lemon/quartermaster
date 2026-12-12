@@ -13,3 +13,5 @@ release-please-config.json export-ignore
 build export-ignore
 SECURITY.md export-ignore
 CHANGELOG.md export-ignore
+.git export-ignore
+.yarn export-ignore
