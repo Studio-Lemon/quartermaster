@@ -2,6 +2,18 @@
 
 Versions up to 2.2.1 were developed in a private repository; their commit links are not available.
 
+## [3.0.1](https://github.com/Studio-Lemon/quartermaster/compare/3.0.0...3.0.1) (2026-12-12)
+
+
+### 🐛 Bug Fixes
+
+* **puc:** bundle the missing plugin-update-checker vendor files ([387001b](https://github.com/Studio-Lemon/quartermaster/commit/387001be83e02a5eb3edd5bf98d893073537b87e))
+
+
+### 📚 Documentation
+
+* restructure README and document skip-exclude-noindex filter ([7760e1b](https://github.com/Studio-Lemon/quartermaster/commit/7760e1b39a946027151e570061a7ff92f0360488))
+
 ## [3.0.0](https://github.com/Studio-Lemon/quartermaster/compare/2.2.1...3.0.0) (2026-12-12)
 
 
