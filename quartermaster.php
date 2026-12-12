@@ -59,7 +59,7 @@ function register_update_checker(): void
 	$update_checker->setBranch('main');
 
 	$api = $update_checker->getVcsApi();
-	if (method_exists($api, 'enableReleaseAssets')) {
+	if (is_object($api) && method_exists($api, 'enableReleaseAssets')) {
 		$api->enableReleaseAssets('/quartermaster\.zip($|[?&#])/i');
 	}
 
