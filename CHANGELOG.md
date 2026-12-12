@@ -1,4 +1,8 @@
-## [2.0.0](https://github.com/Levdbas/quartermaster/compare/2.0.0-beta.2...2.0.0) (2026-08-28)
+# Changelog
+
+Versions up to 2.2.1 were developed in a private repository; their commit links are not available.
+
+## 2.0.0 (2026-08-28)
 
 ### 🚜 Refactor
 
@@ -6,12 +10,12 @@
 
 ### ⛰️ Features
 
-* integrate release-please for automated versioning and changelog generation ([0c5f20e](https://github.com/Levdbas/quartermaster/commit/0c5f20e059d1710c6116d2301f56eb75781ed787))
+* integrate release-please for automated versioning and changelog generation
 - Introduce filterable allowlist in content-lock module
 
 ### 🐛 Bug Fixes
 
-* add release-as field for versioning in release-please configuration ([0aeb266](https://github.com/Levdbas/quartermaster/commit/0aeb26638fea5b7f09cb45266c732bd883daaf7f))
+* add release-as field for versioning in release-please configuration
 
 ### ⚙️ Miscellaneous Tasks
 
@@ -19,38 +23,38 @@
 - Add phpcs whitespace exclusions for Module indentation style
 - Add GitHub release workflow
 
-## [2.2.1](https://github.com/Levdbas/quartermaster/compare/2.2.0...2.2.1) (2026-10-27)
+## 2.2.1 (2026-10-27)
 
 
 ### 🐛 Bug Fixes
 
-* **NiceSearch:** adjust filter priority for Rank Math title and add skip option for noindex exclusion ([36c7eab](https://github.com/Levdbas/quartermaster/commit/36c7eab6bc06a71359a5e361251f8b1d9f68320b))
+* **NiceSearch:** adjust filter priority for Rank Math title and add skip option for noindex exclusion
 
-## [2.2.0](https://github.com/Levdbas/quartermaster/compare/2.1.1...2.2.0) (2026-09-29)
+## 2.2.0 (2026-09-29)
 
 
 ### ⛰️ Features
 
-* **ContentLock:** add login notice for content lock and enhance admin messaging ([ded2c4a](https://github.com/Levdbas/quartermaster/commit/ded2c4a0c9344dc32d51439bca07931f63e3b4a5))
+* **ContentLock:** add login notice for content lock and enhance admin messaging
 
-## [2.1.1](https://github.com/Levdbas/quartermaster/compare/2.1.0...2.1.1) (2026-09-04)
+## 2.1.1 (2026-09-04)
 
 
 ### 🐛 Bug Fixes
 
-* **Module:** fix critical error when a string is passed in the first argument instead of an array ([0375cf9](https://github.com/Levdbas/quartermaster/commit/0375cf93551401f5bb138049a3d01e7f940897bc))
+* **Module:** fix critical error when a string is passed in the first argument instead of an array
 
-## [2.1.0](https://github.com/Levdbas/quartermaster/compare/2.0.0...2.1.0) (2026-08-28)
+## 2.1.0 (2026-08-28)
 
 
 ### ⛰️ Features
 
-* **content-lock:** allow custom content lock message ([8d9001e](https://github.com/Levdbas/quartermaster/commit/8d9001ec76c8105f78410b658dbc3bce6fc22b22))
+* **content-lock:** allow custom content lock message
 
 
 ### ⚙️ Miscellaneous Tasks
 
-* remove release-as field from release-please configuration ([6360578](https://github.com/Levdbas/quartermaster/commit/63605787b74d2397c6b0df370700616ab8fb10e3))
+* remove release-as field from release-please configuration
 
 ## 1.25.3 - 29 June 2026
 
