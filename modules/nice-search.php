@@ -114,7 +114,7 @@ class NiceSearch extends Module
 	public function rankmath_exclude_noindex_from_search(\WP_Query $query): void
 	{
 
-		$skip = (bool)  apply_filters('quartermaster/nice-search/skip-exclude-noindex', false);
+		$skip = (bool) apply_filters('quartermaster/nice-search/skip-exclude-noindex', false);
 
 		if ($skip) {
 			return;

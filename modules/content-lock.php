@@ -96,13 +96,13 @@ class ContentLock extends Module
 	}
 
 	/**
-	 * 
+	 *
 	 * Display an always-visible admin notice while content lock is active.
 	 * This is only shown when the content lock is active and the current user is logged in because their account is on the allowlist.
-	 * 
+	 *
 	 * @hooked admin_notices
 	 * @hooked network_admin_notices
-	 * 
+	 *
 	 * @since  1.0
 	 * @return void
 	 */
@@ -119,7 +119,7 @@ class ContentLock extends Module
 
 	/**
 	 * Prepend a content lock notice to the login screen message.
-	 * 
+	 *
 	 * Warn users that the content lock is active and only allowlisted email addresses/domains can access wp-admin.
 	 *
 	 * @since  2.1
@@ -130,7 +130,6 @@ class ContentLock extends Module
 	{
 		$title  = __('Content lock is active', 'quartermaster');
 
-
 		$active_theme = wp_get_theme();
 		$author_url   = esc_url($active_theme->get('AuthorURI'));
 		$author       = esc_html($active_theme->get('Author'));
@@ -139,7 +138,7 @@ class ContentLock extends Module
 
 		if ('' === trim($body)) {
 			$body = sprintf(
-				__('Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner <a target="_blank" href="%s">%s</a> for more information.', 'quartermaster'),
+				__('Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner <a target="_blank" href="%1$s">%2$s</a> for more information.', 'quartermaster'),
 				$author_url,
 				$author
 			);
@@ -156,7 +155,7 @@ class ContentLock extends Module
 
 	/**
 	 * Enable maintenance mode to lock content.
-	 * 
+	 *
 	 * When the content lock is active, this method will short-circuit the request and display a maintenance mode message.
 	 * This effectively puts the site into a read-only mode for non-allowlisted users.
 	 *
@@ -181,7 +180,7 @@ class ContentLock extends Module
 
 		if ('' === trim($body)) {
 			$body = sprintf(
-				__('Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner <a target="_blank" href="%s">%s</a> for more information.', 'quartermaster'),
+				__('Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner <a target="_blank" href="%1$s">%2$s</a> for more information.', 'quartermaster'),
 				$author_url,
 				$author
 			);
