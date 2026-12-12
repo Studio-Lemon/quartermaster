@@ -4,14 +4,13 @@ parameters:
     level: 8
     inferPrivatePropertyTypeFromConstructor: true
     treatPhpDocTypesAsCertain: false
-    scanDirectories:
-      -  ../../plugins
     excludePaths:
       analyseAndScan:
             - plugin-update-checker/
     paths:
         - quartermaster.php
         - modules/
+        - includes/
     ignoreErrors:
         # Plugin constants
         -

@@ -25,7 +25,6 @@
   "include-component-in-tag": false,
   "include-v-in-tag": false,
   "include-v-in-release-name": false,
-  "bootstrap-sha": "5a44f04f7789d080745768f9f5aa04dafdd469ed",
   "packages": {
     ".": {
       "changelog-path": "CHANGELOG.md",

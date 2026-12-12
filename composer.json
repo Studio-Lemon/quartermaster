@@ -1,21 +1,29 @@
 {
-  "name": "basedonline/quartermaster",
+  "name": "studiolemon/quartermaster",
   "type": "wordpress-plugin",
   "license": "MIT",
-  "description": "A WordPress plugin which contains a collection of modules to apply theme-agnostic front-end modifications",
-  "homepage": "https://basedonline.nl",
+  "description": "A WordPress plugin with a collection of modules that apply theme-agnostic front-end modifications.",
+  "homepage": "https://github.com/Studio-Lemon/quartermaster",
   "authors": [
     {
-      "name": "Erik van der Bas",
-      "email": "erik@basedonline.nl"
+      "name": "Studio Lemon",
+      "homepage": "https://studiolemon.nl"
     }
   ],
+  "support": {
+    "issues": "https://github.com/Studio-Lemon/quartermaster/issues",
+    "source": "https://github.com/Studio-Lemon/quartermaster",
+    "security": "https://github.com/Studio-Lemon/quartermaster/security/policy"
+  },
   "keywords": [
-    "wordpress"
+    "wordpress",
+    "wordpress-plugin",
+    "security",
+    "cleanup"
   ],
   "require": {
-    "php": ">=8.0.0",
-    "composer/installers": "~1.0"
+    "php": ">=8.2",
+    "composer/installers": "^1.0 || ^2.0"
   },
   "require-dev": {
     "10up/phpcs-composer": "^3.0",
@@ -23,7 +31,6 @@
   },
   "scripts": {
     "analyze": "@php ./vendor/bin/phpstan analyze",
-    "rector": "@php ./vendor/bin/rector process ./lib",
     "lint:fix": "@php ./vendor/bin/phpcbf --standard=phpcs.xml.dist --extensions=php --colors -s -p -v ./",
     "lint": "@php ./vendor/bin/phpcs --standard=phpcs.xml.dist --extensions=php --colors -s -p -v ./"
   },

@@ -1,22 +1,23 @@
 {
   "name": "quartermaster",
   "version": "2.2.1",
-  "main": "index.js",
+  "private": true,
+  "description": "A WordPress plugin with a collection of modules that apply theme-agnostic front-end modifications.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:ci": "echo \"Quartermaster has no build step\"",
     "translate:make-pot": "wp i18n make-pot . languages/quartermaster.pot --slug=quartermaster --exclude=node_modules,vendor",
     "translate:make-php": "wp i18n make-php languages/ languages"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Levdbas/quartermaster.git"
+    "url": "git+https://github.com/Studio-Lemon/quartermaster.git"
   },
-  "author": "Erik van der Bas",
-  "license": "ISC",
+  "author": "Studio Lemon",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Levdbas/quartermaster/issues"
+    "url": "https://github.com/Studio-Lemon/quartermaster/issues"
   },
-  "homepage": "https://github.com/Levdbas/quartermaster#readme",
+  "homepage": "https://github.com/Studio-Lemon/quartermaster#readme",
   "dependencies": {
     "@khanacademy/tota11y": "^0.2.0"
   }
