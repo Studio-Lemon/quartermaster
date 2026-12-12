@@ -44,7 +44,6 @@ class Security extends Module
 			remove_submenu_page('options-general.php', 'options-reading.php');
 			remove_submenu_page('options-general.php', 'options-writing.php');
 			remove_submenu_page('options-general.php', 'options-media.php');
-			remove_submenu_page('options-general.php', 'options-media.php');
 		}
 	}
 
