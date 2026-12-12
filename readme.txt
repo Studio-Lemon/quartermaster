@@ -4,7 +4,7 @@ Tags: cleanup, security, rest-api, svg, search
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.2
-Stable tag: 2.2.1 // x-release-please-version
+Stable tag: 3.0.0 // x-release-please-version
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 

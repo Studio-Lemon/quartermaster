@@ -2,6 +2,50 @@
 
 Versions up to 2.2.1 were developed in a private repository; their commit links are not available.
 
+## [3.0.0](https://github.com/Studio-Lemon/quartermaster/compare/2.2.1...3.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* editors lose manage_options on update. Sites that rely on editors changing settings must add it back through the quartermaster/editor-capabilities filter.
+
+### ⛰️ Features
+
+* **allow-svg:** sanitise uploaded SVG files ([771dd8c](https://github.com/Studio-Lemon/quartermaster/commit/771dd8c1600c0d96c9f337ac4c155d67db0ce36e))
+* update from Studio-Lemon/quartermaster releases and stop giving editors manage_options ([a67c09a](https://github.com/Studio-Lemon/quartermaster/commit/a67c09a8e1ff302f179a87fdf29223ba5f98d221))
+
+
+### 🐛 Bug Fixes
+
+* **disable-rest-api:** match routes the way the REST server does ([5ecbe46](https://github.com/Studio-Lemon/quartermaster/commit/5ecbe467cf4a99a0553323715f3ec0a17b48def1))
+* guard the release-asset call on the update checker API ([58dcdfc](https://github.com/Studio-Lemon/quartermaster/commit/58dcdfce90d907ff81d7352d71320b3412232256))
+* **theme-helpers:** only let users who can purge the cache use ?clearthecache ([7220356](https://github.com/Studio-Lemon/quartermaster/commit/7220356985d885e9785aae6de171543778725780))
+
+
+### 🚜 Refactor
+
+* **security:** drop duplicate remove_submenu_page call ([3e062f9](https://github.com/Studio-Lemon/quartermaster/commit/3e062f9393b2cec49f896b8ca43d182c5411e160))
+
+
+### 📚 Documentation
+
+* document public installation, the 3.0 upgrade and the licence ([72a7357](https://github.com/Studio-Lemon/quartermaster/commit/72a7357dd24672923c4c68f426a01b29d24e5597))
+
+
+### 🎨 Styling
+
+* **allow-svg:** follow the project coding standard ([3f62b90](https://github.com/Studio-Lemon/quartermaster/commit/3f62b90eaa06c4ea69dc3ffab0b03d59392949ef))
+* fix phpcs errors in content-lock and nice-search ([d6d7021](https://github.com/Studio-Lemon/quartermaster/commit/d6d702195ea0eb0940f6e868c2426ddfe3680dfc))
+
+
+### ⚙️ Miscellaneous Tasks
+
+* **i18n:** update translations and add Dutch for the new strings ([e6c1c90](https://github.com/Studio-Lemon/quartermaster/commit/e6c1c90bc885ef20a4581cb7de2181a6894836f3))
+* import Quartermaster 2.2.1 from Levdbas/quartermaster ([7f3c285](https://github.com/Studio-Lemon/quartermaster/commit/7f3c2851353eb09949e1aa6caa41dae410fffa78))
+* keep .git and .yarn out of the SatisPress deploy ([a69e858](https://github.com/Studio-Lemon/quartermaster/commit/a69e858cd6ab89411ede320a46216b3b05cbe955))
+* prepare the package for public release under Studio-Lemon ([336811b](https://github.com/Studio-Lemon/quartermaster/commit/336811b0079c31d384bfc81d914aaf3a8c8aa56b))
+* use the shared Studio-Lemon workflows and deploy releases to SatisPress ([dae6a33](https://github.com/Studio-Lemon/quartermaster/commit/dae6a33245a7f902f793c989fb2a3fc565b786d9))
+
 ## 2.0.0 (2026-08-28)
 
 ### 🚜 Refactor
