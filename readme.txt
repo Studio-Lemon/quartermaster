@@ -1,109 +1,52 @@
 === QuarterMaster ===
-Contributors: levdbas
-Requires at least: 5.0
+Contributors: studiolemon, levdbas
+Tags: cleanup, security, rest-api, svg, search
+Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.2
 Stable tag: 2.2.1 // x-release-please-version
+License: MIT
+License URI: https://opensource.org/licenses/MIT
 
 A collection of modules to apply theme-agnostic front-end modifications to WordPress.
 
 == Description ==
-* **Cleaner WordPress markup**
 
-  `add_theme_support('quartermaster-clean-up');`
+QuarterMaster collects small, theme-agnostic modules for cleanup, security hardening, development helpers, environment switching, admin simplification and search URLs. Modules are opt-in: enable the ones you need with add_theme_support() in your theme.
 
-* **Adds a toggleble Bootstrap overlay and adds tota11y.js**
+* Clean up WordPress markup: `quartermaster-clean-up`
+* Sanitised SVG uploads: `quartermaster-allow-svg`
+* Lock wp-admin during large updates: `quartermaster-content-lock`
+* Grid overlay and tota11y in development: `quartermaster-development-helpers`
+* Disable feeds: `quartermaster-disable-feeds`
+* Disable posts and/or comments: `quartermaster-disable-posts-comments`
+* Restrict the REST API to logged-in users: `quartermaster-disable-rest-api`
+* Disable trackbacks and pingbacks: `quartermaster-disable-trackbacks`
+* Environment switcher in the admin bar: `quartermaster-env-switcher`
+* Move scripts to the footer: `quartermaster-js-to-footer`
+* Pretty search URLs (`/search/query/`): `quartermaster-nice-search`
+* Security hardening: `quartermaster-security`
+* WP Rocket, Action Scheduler and staging helpers: `quartermaster-theme-helpers`
 
-  `add_theme_support('quartermaster-development-helpers');`
+Example:
 
-* **Disable RSS feeds**
+    add_action('after_setup_theme', function () {
+        add_theme_support('quartermaster-clean-up');
+        add_theme_support('quartermaster-security');
+        add_theme_support('quartermaster-theme-helpers');
+    });
 
-`add_theme_support('quartermaster-disable-feeds');`
-
-* **Disable default posts and comments in WP backend**
-
-  `add_theme_support('quartermaster-disable-posts-comments');`
-
-* **Disable REST API**
-
-  `add_theme_support('quartermaster-disable-rest-api');`
-
-* **Disable trackbacks**
-
-  `add_theme_support('quartermaster-disable-trackbacks');`
-
-* **Environment switcher**
-
-`add_theme_support('quartermaster-env-switcher');`
-
-
-/**
- * Environments
- * Add these lines to config/application.php and change the URL\'s.
- */
-$envs = [
-    'development' => 'http://example.dev',
-    'staging'     => 'http://example-staging.com',
-    'production'  => 'http://example.com'
-];
-
-Config::define('ENVIRONMENTS', $envs);
-
-
-* **Move all JS to the footer**
-
-  `add_theme_support('quartermaster-js-to-footer');`
-
-* **Convert search results from `/?s=query` to `/search/query/`**
-
-  `add_theme_support('quartermaster-nice-search');`
-
-* **Enhance security**
-
-`add_theme_support('quartermaster-security');`
-
-* **Theme helpers**
-
-`add_theme_support('quartermaster-security');`
-
-And in a format you can copy & paste into your theme:
-
-/**
- * Enable features from QuarterMaster when plugin is activated
- */
-add_theme_support('quartermaster-clean-up');
-add_theme_support('quartermaster-development-helpers');
-add_theme_support('quartermaster-disable-feeds');
-add_theme_support('quartermaster-disable-posts-comments');
-add_theme_support('quartermaster-disable-rest-api');
-add_theme_support('quartermaster-disable-trackbacks');
-add_theme_support('quartermaster-env-switcher');
-add_theme_support('quartermaster-js-to-footer');
-add_theme_support('quartermaster-nice-search');
-add_theme_support('quartermaster-security');
-add_theme_support('quartermaster-theme-helpers');
-
+Full documentation, options and filters: https://github.com/Studio-Lemon/quartermaster
 
 == Installation ==
-You can install this plugin via the command-line
 
-===  via Command-line ===
+1. Download quartermaster.zip from https://github.com/Studio-Lemon/quartermaster/releases/latest
+2. Upload it under Plugins > Add New > Upload Plugin and activate it.
+3. Enable the modules you need in your theme.
 
-If you\'re using Composer to manage WordPress, add QuarterMaster to your project\'s dependencies.
+The plugin updates itself from the GitHub releases. With Composer, require studiolemon/quartermaster from the GitHub repository and define QUARTERMASTER_DISABLE_UPDATES as true.
 
-1. Add our custom repo to your composer.json
+== Upgrade Notice ==
 
-{
-    \"type\": \"composer\",
-    \"url\": \"https://packages.example.com/satispress/\"
-}
-
-
-2. Add the plugin with the following command
-
-composer require satispress/quartermaster
-
-
-Then activate the plugin via [wp-cli](http://wp-cli.org/commands/plugin/activate/).
-
-wp plugin activate quartermaster
+= 3.0.0 =
+Requires PHP 8.2 or newer. Updates now come from https://github.com/Studio-Lemon/quartermaster.

@@ -6,23 +6,43 @@ Modules are opt-in. Enable the features you need with `add_theme_support()`, and
 
 ## Requirements
 
-- WordPress 5.0 or newer.
-- PHP 8.0 or newer.
+- WordPress 6.0 or newer.
+- PHP 8.2 or newer.
 
 ## Installation
 
-When using Composer to manage WordPress plugins, add the Studio Lemon package repository to your project and require the package:
+### From a GitHub release
+
+1. Download `quartermaster.zip` from the [latest release](https://github.com/Studio-Lemon/quartermaster/releases/latest).
+2. Upload it under Plugins > Add New > Upload Plugin, or unzip it into `wp-content/plugins/`.
+3. Activate the plugin.
+
+The plugin then updates itself from the GitHub releases of this repository, like any plugin from wordpress.org.
+
+### With Composer
+
+Add this repository to your project's `composer.json` and require the package:
 
 ```json
 {
-  "type": "composer",
-  "url": "https://packages.example.com/satispress/"
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "https://github.com/Studio-Lemon/quartermaster"
+		}
+	]
 }
 ```
 
 ```bash
-composer require satispress/quartermaster
+composer require studiolemon/quartermaster
 wp plugin activate quartermaster
+```
+
+When Composer manages your plugins, switch off the built-in update checker in `wp-config.php` (or `config/application.php` on Bedrock):
+
+```php
+define('QUARTERMASTER_DISABLE_UPDATES', true);
 ```
 
 ## Enabling Modules
@@ -41,7 +61,30 @@ Available module keys are listed below. Some modules also accept options or cons
 
 ## Global Behavior
 
-QuarterMaster registers a GitHub update checker for this plugin. On activation, it gives the `editor` role a few operational capabilities, including theme options, Site Health access, general options access, and WP Rocket cache purge capabilities. On deactivation, those capabilities are removed again.
+### Updates
+
+QuarterMaster checks the [GitHub releases](https://github.com/Studio-Lemon/quartermaster/releases) of this repository for updates. No token or account is needed. Define `QUARTERMASTER_DISABLE_UPDATES` as `true` to switch this off.
+
+### Editor capabilities
+
+On activation, QuarterMaster gives the `editor` role these capabilities:
+
+- `edit_theme_options` (menus, widgets, Customizer)
+- `view_site_health_checks`
+- `rocket_purge_posts` and `rocket_purge_cache` (WP Rocket)
+
+On deactivation, they are removed again. Change the list with the `quartermaster/editor-capabilities` filter. Add the filter in a plugin or mu-plugin, so it is also active when the plugin is activated or deactivated.
+
+```php
+add_filter('quartermaster/editor-capabilities', function (array $capabilities): array {
+	$capabilities[] = 'edit_users';
+	return $capabilities;
+});
+```
+
+## Upgrading to 3.0
+
+3.0 is the first release from this repository. It requires PHP 8.2 or newer and updates from the GitHub releases here.
 
 ## Modules
 
@@ -52,6 +95,8 @@ add_theme_support('quartermaster-allow-svg');
 ```
 
 Allows SVG files in the WordPress media uploader by adding `image/svg+xml` to the allowed upload MIME types.
+
+Every uploaded SVG is sanitised before WordPress stores it. An allowlist keeps the drawing elements and attributes and removes scripts, event handlers, `foreignObject`, animation elements, external references and unsafe CSS. Files that declare entities, cannot be parsed or are compressed (`.svgz`) are rejected with an error.
 
 ### Clean Up
 
@@ -85,7 +130,7 @@ add_filter('quartermaster/content-lock/bypass', function (): array {
 	return [
 		'person@example.com',
 		'example.com',
-		'@studiolemon.nl',
+		'@example.org',
 	];
 });
 ```
@@ -126,7 +171,7 @@ add_theme_support('quartermaster-disable-posts-comments', ['posts', 'comments'])
 add_theme_support('quartermaster-disable-rest-api');
 ```
 
-Restricts selected REST API routes to logged-in users and removes REST discovery output outside wp-admin. By default, unauthenticated requests to `/` and `/wp/v2/*` are blocked.
+Restricts selected REST API routes to logged-in users and removes REST discovery output outside wp-admin. By default, unauthenticated requests to `/` and `/wp/v2/*` are blocked. Routes are compared case-insensitively, with duplicate and trailing slashes removed, the same way the REST server matches them.
 
 Filters:
 
@@ -213,17 +258,21 @@ Applies a collection of hardening and admin restrictions: hides selected admin p
 add_theme_support('quartermaster-theme-helpers');
 ```
 
-Adds operational helpers for WP Rocket, Action Scheduler, and staging environments. It can clear and preload WP Rocket cache through `?clearthecache`, adjusts WP Rocket preload batch size/timing, includes failed actions in Action Scheduler cleanup, slows Action Scheduler async requests, and adds an orange staging notice to the admin bar when `WP_ENV` is `staging`.
+Adds operational helpers for WP Rocket, Action Scheduler, and staging environments. Logged-in users with the `rocket_purge_cache` capability can clear and preload the WP Rocket cache through `?clearthecache`. It also adjusts WP Rocket preload batch size/timing, includes failed actions in Action Scheduler cleanup, slows Action Scheduler async requests, and adds an orange staging notice to the admin bar when `WP_ENV` is `staging`.
 
 ```text
 https://example.com/?clearthecache
 ```
 
+Filters:
+
+- `quartermaster/theme-helpers/clear-cache-capability` changes the capability needed for `?clearthecache`. Default: `rocket_purge_cache`.
+
 ## Quick Reference
 
 | Module                     | Theme support key                      | Main behavior                                                     |
 | -------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
-| Allow SVG                  | `quartermaster-allow-svg`              | Allows SVG uploads.                                               |
+| Allow SVG                  | `quartermaster-allow-svg`              | Allows sanitised SVG uploads.                                     |
 | Clean Up                   | `quartermaster-clean-up`               | Removes default WordPress output and selected third-party noise.  |
 | Content Lock               | `quartermaster-content-lock`           | Locks wp-admin while `CONTENT_LOCK` is true.                      |
 | Development Helpers        | `quartermaster-development-helpers`    | Adds admin migration helper and development-only front-end tools. |
@@ -236,3 +285,16 @@ https://example.com/?clearthecache
 | Nice Search                | `quartermaster-nice-search`            | Converts search URLs to pretty permalinks.                        |
 | Security                   | `quartermaster-security`               | Applies hardening and admin restrictions.                         |
 | Theme Helpers              | `quartermaster-theme-helpers`          | Adds WP Rocket, Action Scheduler, and staging helpers.            |
+
+## Security
+
+Please report security issues privately. See [SECURITY.md](SECURITY.md).
+
+## License
+
+QuarterMaster is released under the [MIT License](LICENSE).
+
+It bundles:
+
+- [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) by Yahnis Elsts, MIT License (`plugin-update-checker/`).
+- [tota11y](https://github.com/Khan/tota11y) by Khan Academy, MIT License (`js/tota11y.min.js`).
