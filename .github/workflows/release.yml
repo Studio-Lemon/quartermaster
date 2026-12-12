@@ -1,28 +1,17 @@
 name: Release
 
+# Runs only when release-please publishes a release. No manual trigger: the
+# shared workflow deploys to SatisPress before it checks for a tag.
 on:
-  workflow_dispatch:
-  release:
-    types: [published]
+    release:
+        types: [published]
 
 jobs:
-  release:
-    name: Create release zip and upload to GitHub
-    runs-on: ubuntu-latest
-    env:
-      PLUGIN_DIR: .
-      PLUGIN_NAME: quartermaster
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Create zip archive
-        working-directory: ${{ env.PLUGIN_DIR }}
-        run: |
-          # Create base archive with prefix
-          git archive --format=zip --prefix=$PLUGIN_NAME/ HEAD -o $PLUGIN_NAME.zip
-
-      - name: Release (create GitHub release and upload assets)
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v3
+    call-release:
+        name: Build quartermaster.zip and deploy to SatisPress
+        uses: Studio-Lemon/workflows/.github/workflows/plugin-release.yml@v1
         with:
-          files: ${{ env.PLUGIN_NAME }}.zip
+            plugin_name: 'quartermaster'
+            deploy_to_satispress: true
+            remote_host: packagist.studiolemon.nl
+        secrets: inherit
