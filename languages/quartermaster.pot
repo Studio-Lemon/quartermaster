@@ -1,0 +1,74 @@
+# Copyright (C) 2026 Studio Lemon
+# This file is distributed under the MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: QuarterMaster 1.25.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quartermaster\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-04T10:06:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: quartermaster\n"
+
+#. Plugin Name of the plugin
+#: quartermaster.php
+msgid "QuarterMaster"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: quartermaster.php
+msgid "https://studiolemon.nl"
+msgstr ""
+
+#. Description of the plugin
+#: quartermaster.php
+msgid "A collection of modules to apply theme-agnostic front-end modifications to WordPress."
+msgstr ""
+
+#. Author of the plugin
+#: quartermaster.php
+msgid "Studio Lemon"
+msgstr ""
+
+#: modules/content-lock.php:105
+msgid "Content lock is active"
+msgstr ""
+
+#: modules/content-lock.php:110
+msgid "Only allowlisted email addresses/domains can access wp-admin right now."
+msgstr ""
+
+#: modules/content-lock.php:132
+msgid "Website &rsaquo; Content lock"
+msgstr ""
+
+#: modules/content-lock.php:134
+#, php-format
+msgid "Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner %s for more information."
+msgstr ""
+
+#: modules/disable-rest-api.php:60
+msgid "Quartermaster - Rest not available due to restrictions."
+msgstr ""
+
+#: modules/nice-search.php:177
+#, php-format
+msgid "Search results for \"%s\""
+msgstr ""
+
+#: modules/nice-search.php:179
+msgid "Search"
+msgstr ""
+
+#: modules/security.php:134
+msgid "The username or password is incorrect."
+msgstr ""
+
+#: modules/theme-helpers.php:114
+msgid "NB! Staging environment."
+msgstr ""

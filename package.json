@@ -1,0 +1,23 @@
+{
+  "name": "quartermaster",
+  "version": "2.2.1",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "translate:make-pot": "wp i18n make-pot . languages/quartermaster.pot --slug=quartermaster --exclude=node_modules,vendor",
+    "translate:make-php": "wp i18n make-php languages/ languages"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Levdbas/quartermaster.git"
+  },
+  "author": "Erik van der Bas",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Levdbas/quartermaster/issues"
+  },
+  "homepage": "https://github.com/Levdbas/quartermaster#readme",
+  "dependencies": {
+    "@khanacademy/tota11y": "^0.2.0"
+  }
+}

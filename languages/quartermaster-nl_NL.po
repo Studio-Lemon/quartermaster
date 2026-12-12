@@ -1,0 +1,93 @@
+# Copyright (C) 2024 Based Online
+# This file is distributed under the MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: QuarterMaster 1.14.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quartermaster\n"
+"POT-Creation-Date: 2026-08-04T10:06:40+00:00\n"
+"PO-Revision-Date: 2026-08-04 12:07+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+"X-Domain: quartermaster\n"
+
+#. Plugin Name of the plugin
+#: quartermaster.php
+msgid "QuarterMaster"
+msgstr "QuarterMaster"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: quartermaster.php
+msgid "https://studiolemon.nl"
+msgstr "https://studiolemon.nl"
+
+#. Description of the plugin
+#: quartermaster.php
+msgid ""
+"A collection of modules to apply theme-agnostic front-end modifications to "
+"WordPress."
+msgstr ""
+"Een verzameling modules om themagnostische front-end aanpassingen toe te "
+"passen op WordPress."
+
+#. Author of the plugin
+#: quartermaster.php
+msgid "Studio Lemon"
+msgstr "Studio Lemon"
+
+#: modules/content-lock.php:105
+msgid "Content lock is active"
+msgstr ""
+
+#: modules/content-lock.php:110
+msgid "Only allowlisted email addresses/domains can access wp-admin right now."
+msgstr ""
+"Op dit moment hebben alleen e-mailadressen en domeinen die op de witte lijst "
+"staan toegang tot wp-admin."
+
+#: modules/content-lock.php:132
+msgid "Website &rsaquo; Content lock"
+msgstr "Website &rsaquo; Content lock"
+
+#: modules/content-lock.php:134
+#, php-format
+msgid ""
+"Your website is currently in content-lock modus. This is probably because of "
+"a large feature update. Please contact your webdevelopment partner %s for "
+"more information."
+msgstr ""
+"Uw website bevindt zich momenteel in de ‘content-lock’ modues. Dit komt "
+"waarschijnlijk door een update aan uw website. Neem voor meer informatie "
+"contact op met uw webontwikkelingspartner %s."
+
+#: modules/disable-rest-api.php:60
+msgid "Quartermaster - Rest not available due to restrictions."
+msgstr "Quartermaster - Rest API niet beschikbaar voor extra beveiliging."
+
+#: modules/nice-search.php:177
+#, php-format
+msgid "Search results for \"%s\""
+msgstr "Zoekresultaten voor \"%s\""
+
+#: modules/nice-search.php:179
+msgid "Search"
+msgstr "Zoeken"
+
+#: modules/security.php:134
+msgid "The username or password is incorrect."
+msgstr "De gebruikersnaam of het wachtwoord is onjuist."
+
+#: modules/theme-helpers.php:114
+msgid "NB! Staging environment."
+msgstr "Let op! Staging omgeving."
+
+#~ msgid "There is no changelog available."
+#~ msgstr "Er is geen changelog beschikbaar."
+
+#~ msgid "Based Online"
+#~ msgstr "Based Online"

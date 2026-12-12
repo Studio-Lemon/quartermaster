@@ -1,0 +1,24 @@
+name: Plugin Update Checker
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays at 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      target_version:
+        description: "Specific tag to install (empty = latest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  puc:
+    uses: Studio-Lemon/workflows/.github/workflows/plugin-update-checker-sync.yml@main
+    with:
+      target_version: ${{ inputs.target_version }}
+      reviewers: "Levdbas"
+    secrets:
+      pr_token: ${{ secrets.RELEASE_PLEASE_TOKEN }}

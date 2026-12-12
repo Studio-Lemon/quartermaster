@@ -1,0 +1,36 @@
+{
+  "name": "basedonline/quartermaster",
+  "type": "wordpress-plugin",
+  "license": "MIT",
+  "description": "A WordPress plugin which contains a collection of modules to apply theme-agnostic front-end modifications",
+  "homepage": "https://basedonline.nl",
+  "authors": [
+    {
+      "name": "Erik van der Bas",
+      "email": "erik@basedonline.nl"
+    }
+  ],
+  "keywords": [
+    "wordpress"
+  ],
+  "require": {
+    "php": ">=8.0.0",
+    "composer/installers": "~1.0"
+  },
+  "require-dev": {
+    "10up/phpcs-composer": "^3.0",
+    "szepeviktor/phpstan-wordpress": "^2.0"
+  },
+  "scripts": {
+    "analyze": "@php ./vendor/bin/phpstan analyze",
+    "rector": "@php ./vendor/bin/rector process ./lib",
+    "lint:fix": "@php ./vendor/bin/phpcbf --standard=phpcs.xml.dist --extensions=php --colors -s -p -v ./",
+    "lint": "@php ./vendor/bin/phpcs --standard=phpcs.xml.dist --extensions=php --colors -s -p -v ./"
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}
