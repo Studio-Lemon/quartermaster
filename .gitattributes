@@ -1,5 +1,4 @@
 yarn.lock export-ignore
-quartermaster.code-workspace export-ignore
 package.json export-ignore
 composer.lock export-ignore
 .github export-ignore
@@ -12,3 +11,5 @@ phpcs.xml.dist export-ignore
 release-please-config.json export-ignore
 .release-please-manifest.json export-ignore
 build export-ignore
+SECURITY.md export-ignore
+CHANGELOG.md export-ignore
