@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Studio Lemon
-# This file is distributed under the MIT License.
+# This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: QuarterMaster 1.25.3\n"
+"Project-Id-Version: QuarterMaster 2.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quartermaster\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-04T10:06:40+00:00\n"
+"POT-Creation-Date: 2026-12-12T15:11:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: quartermaster\n"
@@ -20,9 +20,8 @@ msgid "QuarterMaster"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: quartermaster.php
-msgid "https://studiolemon.nl"
+msgid "https://github.com/Studio-Lemon/quartermaster"
 msgstr ""
 
 #. Description of the plugin
@@ -35,40 +34,51 @@ msgstr ""
 msgid "Studio Lemon"
 msgstr ""
 
-#: modules/content-lock.php:105
+#. Author URI of the plugin
+#: quartermaster.php
+msgid "https://studiolemon.nl"
+msgstr ""
+
+#: modules/allow-svg.php:65
+msgid "This SVG file could not be checked for unsafe content and was not uploaded."
+msgstr ""
+
+#: modules/content-lock.php:111
+#: modules/content-lock.php:131
 msgid "Content lock is active"
 msgstr ""
 
-#: modules/content-lock.php:110
+#: modules/content-lock.php:116
 msgid "Only allowlisted email addresses/domains can access wp-admin right now."
 msgstr ""
 
-#: modules/content-lock.php:132
+#: modules/content-lock.php:141
+#: modules/content-lock.php:183
+#, php-format
+msgid "Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner <a target=\"_blank\" href=\"%1$s\">%2$s</a> for more information."
+msgstr ""
+
+#: modules/content-lock.php:178
 msgid "Website &rsaquo; Content lock"
 msgstr ""
 
-#: modules/content-lock.php:134
-#, php-format
-msgid "Your website is currently in content-lock modus. This is probably because of a large feature update. Please contact your webdevelopment partner %s for more information."
-msgstr ""
-
-#: modules/disable-rest-api.php:60
+#: modules/disable-rest-api.php:62
 msgid "Quartermaster - Rest not available due to restrictions."
 msgstr ""
 
-#: modules/nice-search.php:177
+#: modules/nice-search.php:184
 #, php-format
 msgid "Search results for \"%s\""
 msgstr ""
 
-#: modules/nice-search.php:179
+#: modules/nice-search.php:186
 msgid "Search"
 msgstr ""
 
-#: modules/security.php:134
+#: modules/security.php:139
 msgid "The username or password is incorrect."
 msgstr ""
 
-#: modules/theme-helpers.php:114
+#: modules/theme-helpers.php:124
 msgid "NB! Staging environment."
 msgstr ""
