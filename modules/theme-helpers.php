@@ -34,7 +34,7 @@ class ThemeHelpers extends Module
 			}
 		);
 
-		apply_filters(
+		add_filter(
 			'action_scheduler_pastdue_actions_min',
 			function () {
 				return 5;
@@ -49,10 +49,20 @@ class ThemeHelpers extends Module
 		);
 	}
 
-	/** Clears WP Rocket cache and triggers a sitemap preload when ?clearthecache is present. */
+	/**
+	 * Clears WP Rocket cache and triggers a sitemap preload when ?clearthecache is present.
+	 *
+	 * Only users with the `rocket_purge_cache` capability can do this. Change the
+	 * capability with the `quartermaster/theme-helpers/clear-cache-capability` filter.
+	 */
 	public function clear_cache_listener(): void
 	{
-		if (! isset($_GET['clearthecache'])) {
+		if (! isset($_GET['clearthecache'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		$capability = (string) apply_filters('quartermaster/theme-helpers/clear-cache-capability', 'rocket_purge_cache');
+		if (! current_user_can($capability)) {
 			return;
 		}
 
