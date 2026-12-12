@@ -1,0 +1,28 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 8
+    inferPrivatePropertyTypeFromConstructor: true
+    treatPhpDocTypesAsCertain: false
+    scanDirectories:
+      -  ../../plugins
+    excludePaths:
+      analyseAndScan:
+            - plugin-update-checker/
+    paths:
+        - quartermaster.php
+        - modules/
+    ignoreErrors:
+        # Plugin constants
+        -
+            message: '#Constant QUARTERMASTER_FOLDER not found.#'
+            paths: 
+                - modules/development-helpers.php
+        -
+            message: '#Constant QUARTERMASTER_URL not found.#'
+            paths:
+                - modules/development-helpers.php
+        # Block templates
+        -
+            message: '#on an unknown class YahnisElsts\\PluginUpdateChecker#'
+            path: quartermaster.php

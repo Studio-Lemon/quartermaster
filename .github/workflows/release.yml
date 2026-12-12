@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  release:
+    name: Create release zip and upload to GitHub
+    runs-on: ubuntu-latest
+    env:
+      PLUGIN_DIR: .
+      PLUGIN_NAME: quartermaster
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Create zip archive
+        working-directory: ${{ env.PLUGIN_DIR }}
+        run: |
+          # Create base archive with prefix
+          git archive --format=zip --prefix=$PLUGIN_NAME/ HEAD -o $PLUGIN_NAME.zip
+
+      - name: Release (create GitHub release and upload assets)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ${{ env.PLUGIN_NAME }}.zip
