@@ -2,6 +2,13 @@
 
 Versions up to 2.2.1 were developed in a private repository; their commit links are not available.
 
+## [3.0.2](https://github.com/Studio-Lemon/quartermaster/compare/3.0.1...3.0.2) (2026-12-13)
+
+
+### ⚙️ Miscellaneous Tasks
+
+* limit GITHUB_TOKEN permissions (S12) ([#8](https://github.com/Studio-Lemon/quartermaster/issues/8)) ([220962b](https://github.com/Studio-Lemon/quartermaster/commit/220962baba0e91e337c6c668330980939b5c33b9))
+
 ## [3.0.1](https://github.com/Studio-Lemon/quartermaster/compare/3.0.0...3.0.1) (2026-12-13)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "quartermaster",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "description": "A WordPress plugin with a collection of modules that apply theme-agnostic front-end modifications.",
   "scripts": {
