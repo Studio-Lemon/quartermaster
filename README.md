@@ -7,7 +7,7 @@ Every module is opt-in. You enable a module with `add_theme_support()`, and Quar
 ## Requirements
 
 - WordPress 6.0 or newer
-- PHP 8.2 or newer
+- PHP 8.3 or newer
 
 ## Installation
 

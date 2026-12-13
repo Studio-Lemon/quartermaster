@@ -22,7 +22,7 @@
     "cleanup"
   ],
   "require": {
-    "php": ">=8.2",
+    "php": ">=8.3",
     "composer/installers": "^1.0 || ^2.0"
   },
   "require-dev": {
