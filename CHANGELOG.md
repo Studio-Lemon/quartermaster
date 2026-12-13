@@ -2,6 +2,15 @@
 
 Versions up to 2.2.1 were developed in a private repository; their commit links are not available.
 
+## [3.0.1](https://github.com/Studio-Lemon/quartermaster/compare/3.0.0...3.0.1) (2026-12-13)
+
+
+### ⚙️ Miscellaneous Tasks
+
+* correct the release trigger comment ([#4](https://github.com/Studio-Lemon/quartermaster/issues/4)) ([f5769d9](https://github.com/Studio-Lemon/quartermaster/commit/f5769d9e77ad64896a82b666be042aaaa07095b0))
+* **deps-dev:** bump szepeviktor/phpstan-wordpress ([#7](https://github.com/Studio-Lemon/quartermaster/issues/7)) ([37404ff](https://github.com/Studio-Lemon/quartermaster/commit/37404ff9a4f79f2cf8aa526f48412c98f2d7f9de))
+* raise PHP minimum to 8.3, bump Tested up to 7.2, add Dependabot (C18, C19, C20) ([#5](https://github.com/Studio-Lemon/quartermaster/issues/5)) ([d51510c](https://github.com/Studio-Lemon/quartermaster/commit/d51510c2198fef0a9a422d75008f4a5519013694))
+
 ## [3.0.0](https://github.com/Studio-Lemon/quartermaster/compare/2.2.1...3.0.0) (2026-12-12)
 
 
