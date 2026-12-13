@@ -1,7 +1,7 @@
 name: Release
 
-# Runs only when release-please publishes a release. No manual trigger: the
-# shared workflow deploys to SatisPress before it checks for a tag.
+# Runs when release-please publishes a release. The shared workflow only
+# deploys to SatisPress from a tag (Studio-Lemon/workflows 1.1.1 and later).
 on:
     release:
         types: [published]
