@@ -8,7 +8,7 @@
  * Version:            3.0.0
  * x-release-please-end-version
  * Requires at least:  6.0
- * Requires PHP:       8.2
+ * Requires PHP:       8.3
  * Author:             Studio Lemon
  * Author URI:         https://studiolemon.nl
  * Text Domain:        quartermaster
